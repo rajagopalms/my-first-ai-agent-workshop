@@ -62,9 +62,23 @@ def _get(path: str, **params) -> httpx.Response:
     return response
 
 
-def list_failed_runs(limit: int = 5) -> list[dict]:
-    """Return the most recent failed workflow runs, newest first, with only the useful fields."""
-    data = _get(f"/repos/{_repo()}/actions/runs", status="failure", per_page=limit).json()
+def list_failed_runs(limit: int = 5, branch: str | None = None) -> list[dict]:
+    """Return the most recent failed workflow runs, newest first, with only the useful fields.
+
+    With `branch`, only runs on that branch. It is added only when set: httpx would send
+    None as `?branch=`, which GitHub reads as "the empty branch" and returns nothing.
+
+    GitHub drops runs when `branch` and `status` are combined (seen Nov 29, 2026:
+    run 45847889567 was missing from `?branch=fail/failing-test&status=failure`).
+    So with a branch we fetch that branch's runs without `status` and keep the
+    failures here. The conclusion check also runs without a branch, as a safety net.
+    """
+    if branch:
+        params = {"branch": branch, "per_page": 50}  # some of these may have passed
+    else:
+        params = {"status": "failure", "per_page": limit}
+    data = _get(f"/repos/{_repo()}/actions/runs", **params).json()
+    failed = [run for run in data["workflow_runs"] if run["conclusion"] == "failure"]
     return [
         {
             "id": run["id"],
@@ -73,7 +87,7 @@ def list_failed_runs(limit: int = 5) -> list[dict]:
             "created_at": run["created_at"],
             "html_url": run["html_url"],
         }
-        for run in data["workflow_runs"]
+        for run in failed[:limit]
     ]
 
 
