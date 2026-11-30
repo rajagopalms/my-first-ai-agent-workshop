@@ -33,16 +33,21 @@ resource "random_string" "suffix" {
 }
 
 resource "azurerm_cognitive_account" "ai" {
-  name                  = "ai-lab-${random_string.suffix.result}"
-  location              = data.azurerm_resource_group.lab.location
-  resource_group_name   = data.azurerm_resource_group.lab.name
-  kind                  = "AIServices"
-  sku_name              = "S0"
-  custom_subdomain_name = "ai-lab-${random_string.suffix.result}"   # globally unique endpoint
+  name                       = "ai-lab-${random_string.suffix.result}"
+  location                   = data.azurerm_resource_group.lab.location
+  resource_group_name        = data.azurerm_resource_group.lab.name
+  kind                       = "AIServices"
+  sku_name                   = "S0"
+  custom_subdomain_name      = "ai-lab-${random_string.suffix.result}" # globally unique endpoint
+  project_management_enabled = true                                    # enabled from the Foundry portal; false would force a replace
+  identity {
+    type = "SystemAssigned"
+  }
+
 }
 
 resource "azurerm_cognitive_deployment" "mini" {
-  name                 = "gpt-4.1-mini"   # becomes MODEL_NAME in .env
+  name                 = "gpt-4.1-mini" # becomes MODEL_NAME in .env
   cognitive_account_id = azurerm_cognitive_account.ai.id
 
   model {
@@ -52,8 +57,24 @@ resource "azurerm_cognitive_deployment" "mini" {
   }
 
   sku {
-    name     = "Standard"   # pay-per-token; data processed in South India
-    capacity = 10           # 10K tokens per minute: caps a runaway loop
+    name     = "Standard" # pay-per-token; data processed in South India
+    capacity = 10         # 10K tokens per minute: caps a runaway loop
+  }
+}
+
+resource "azurerm_cognitive_deployment" "embed" {
+  name                 = "text-embedding-3-large" # becomes EMBED_MODEL_NAME in .env
+  cognitive_account_id = azurerm_cognitive_account.ai.id
+
+  model {
+    format  = "OpenAI"
+    name    = "text-embedding-3-large"
+    version = "1"
+  }
+
+  sku {
+    name     = "Standard" # pay-per-token; data processed in South India
+    capacity = 10         # 10K tokens per minute: caps a runaway loop
   }
 }
 
@@ -63,4 +84,8 @@ output "endpoint" {
 
 output "deployment_name" {
   value = azurerm_cognitive_deployment.mini.name
+}
+
+output "embed_deployment_name" {
+  value = azurerm_cognitive_deployment.embed.name
 }

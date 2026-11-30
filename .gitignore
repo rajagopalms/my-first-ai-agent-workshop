@@ -8,3 +8,5 @@ logs/raw/
 *.tfstate
 *.tfstate.*
 tfplan
+
+notes/index.json
