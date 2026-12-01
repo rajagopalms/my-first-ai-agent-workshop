@@ -1,0 +1,4 @@
+{
+    // The day scripts add these folders to sys.path at runtime; tell Pylance too.
+    "python.analysis.extraPaths": ["day02", "day05", "day07"]
+}
