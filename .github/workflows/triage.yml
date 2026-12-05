@@ -41,6 +41,10 @@ jobs:
           TRIAGE_OUTPUT: triage.md
         run: python day08/agent.py "Why did run $RUN_ID on branch $BRANCH fail?"
 
+      # A broken answer format should be a red run, not a bad comment.
+      - name: Check answer format
+        run: python day08/answer_format.py triage.md
+
       - name: Comment on the commit
         env:
           GH_TOKEN: ${{ github.token }}
