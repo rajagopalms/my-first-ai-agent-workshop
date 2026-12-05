@@ -188,10 +188,14 @@ def build_agent() -> Agent:
 async def main(question: str) -> None:
     agent = build_agent()
     result = await agent.run(question)  # MAF runs the whole tool loop inside this one call
+    answer = result.text
     # MAF doesn't flag a cut-off answer, so say it ourselves, first, where a skimming reader sees it.
     if tool_calls >= MAX_STEPS:
-        print(f"WARNING: stopped at the step limit ({MAX_STEPS}); the answer below may be incomplete.\n")
-    print(result.text)
+        answer = f"WARNING: stopped at the step limit ({MAX_STEPS}); the answer below may be incomplete.\n\n{answer}"
+    print(answer)
+    # Day 9: in CI, also save just the answer (no Q: line, no tool log) so the workflow can post it.
+    if out := os.getenv("TRIAGE_OUTPUT"):
+        Path(out).write_text(answer, encoding="utf-8")
 
 
 if __name__ == "__main__":
