@@ -16,7 +16,7 @@ load_dotenv()
 
 EMBED_MODEL = os.getenv("EMBED_MODEL_NAME")
 if not EMBED_MODEL:
-    sys.exit("EMBED_MODEL_NAME is missing from .env")  # fail fast, not a 404 later
+    sys.exit("EMBED_MODEL_NAME is not set (locally: .env; in CI: a repo variable)")  # fail fast, not a 404 later
 
 _client = None
 

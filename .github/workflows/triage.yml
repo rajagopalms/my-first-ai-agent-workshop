@@ -49,7 +49,8 @@ jobs:
             echo "### 🤖 CI triage for run [$RUN_ID]($GITHUB_SERVER_URL/$GITHUB_REPO/actions/runs/$RUN_ID)"
             echo
             cat triage.md
-            echo
+            echo  # ends the answer's last line (it has no trailing newline)
+            echo  # blank line, so the footer is its own paragraph
             echo "<sub>Automated by the triage workflow. Check the Confidence line before acting.</sub>"
           } > comment.md
           gh api "repos/$GITHUB_REPO/commits/$HEAD_SHA/comments" -F body=@comment.md
