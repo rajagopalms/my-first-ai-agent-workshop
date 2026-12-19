@@ -10,3 +10,6 @@ logs/raw/
 tfplan
 
 notes/index.json
+
+# Day 11 output, not source
+digest.md

@@ -1,0 +1,48 @@
+name: alert-digest
+
+on:
+  # Manual only: Actions tab > alert-digest > Run workflow. The alerts are samples,
+  # so a daily run would post the same digest every day.
+  workflow_dispatch:
+  # In production this runs once a day. 02:30 UTC = 08:00 IST, Monday to Friday.
+  # schedule:
+  #   - cron: "30 2 * * 1-5"
+
+# Least privilege: read the code, open one issue. No write access to the code.
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MODEL_ENDPOINT: ${{ vars.MODEL_ENDPOINT }}
+      MODEL_NAME: ${{ vars.MODEL_NAME }}
+      MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      # Classifies every alert in day10/alerts/ and groups them. Progress goes to the log,
+      # the digest goes to digest.md.
+      - name: Build digest
+        run: python day11/digest.py --out digest.md
+
+      - name: Open the digest as an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          # The digest's first line is "# Alert digest for <date>"; reuse it as the title.
+          title="$(head -n 1 digest.md | sed 's/^# //') (sample alerts)"
+          {
+            cat digest.md
+            echo
+            echo "<sub>Posted by the [alert-digest run]($RUN_URL).</sub>"
+          } > issue.md
+          gh issue create --repo "${{ github.repository }}" --title "$title" --body-file issue.md
