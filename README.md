@@ -51,7 +51,6 @@ flowchart LR
 | Item | Cost |
 |---|---|
 | Days 1 to 3 (Ollama, llama3.2 on the laptop) | ₹0 |
-| Whole workshop on Azure AI Foundry, Nov 28 to Dec 19 | **TODO: ₹X (USD Y) from Cost Management** |
 | One alert digest or one classifier eval (15 alerts, about 23k tokens) | about ₹1 (USD 0.01) |
 | GitHub Actions | free on a public repo |
 
