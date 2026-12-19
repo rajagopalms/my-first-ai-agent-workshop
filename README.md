@@ -1,55 +1,98 @@
-# AI Agent Workshop: Day 1 starter kit
+# CI triage agent and Azure alert digest
 
-Goal for today: call a free AI model from Python and see the answer and how many tokens it used.
-Time: about 2 hours (1 hour reading the concepts section of the plan, 1 hour on these steps).
+An AI agent that diagnoses failed GitHub Actions runs on its own, and a pipeline that turns a day of Azure Monitor alerts into one readable digest. Built in Python over a 14-day workshop, one small step a day, from "what is an LLM?" to an event-driven agent.
 
-## 1. Create the repo (5 min)
+- **Break a build** and within seconds a comment appears on the commit: the failing step, the cause, the log line that proves it, a fix, a past fix if one matches, and a confidence level.
+- **Click Run workflow** and 15 alerts become one GitHub issue: what needs action, what is running out, what recovered on its own, and what can be ignored.
 
-1. On GitHub, create a new **public** repo, for example `ai-agent-workshop` (public repos get free Actions minutes).
-2. Copy every file from this kit into it, keeping the folders, and push.
+## How it works
 
-## 2. Get a GitHub token for the models (5 min)
-
-1. GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token.
-2. Name it `ai-workshop`, expiry 30 days, and under **Account permissions** set **Models** to **Read-only**. Nothing else.
-3. Copy the token. Treat it like a password.
-
-## 3. Try the playground first (10 min)
-
-Open https://github.com/marketplace/models, pick a small chat model (for example GPT-4.1 mini), and ask it:
-"Explain this GitHub Actions error and suggest a fix: `npm ERR! code ETIMEDOUT`".
-Change the system prompt and temperature, and see how the answer changes.
-
-## 4. Run it from Python (20 min)
-
-```bash
-git clone https://github.com/<you>/ai-agent-workshop.git
-cd ai-agent-workshop
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env             # Windows: copy .env.example .env
-# edit .env and paste your token after GITHUB_TOKEN=
-python day01/hello_model.py "In 3 sentences: what is an LLM, in DevOps terms?"
+```mermaid
+flowchart LR
+    subgraph trigger1["Trigger 1: a failed CI run"]
+        push["git push"] --> ci["ci workflow fails"]
+        ci -->|workflow_run| agent["Triage agent<br/>Microsoft Agent Framework<br/>step limit 8"]
+        agent --> t1["list_failed_runs"]
+        agent --> t2["get_failed_job_log<br/>secrets masked"]
+        agent --> t3["search_past_fixes<br/>13 notes, embeddings"]
+        agent --> comment["Commit comment:<br/>cause, evidence, fix, confidence"]
+    end
+    subgraph trigger2["Trigger 2: Azure Monitor alerts"]
+        run["Run workflow<br/>(cron in production)"] --> classify["Classify each alert"]
+        classify --> group["Pair recoveries,<br/>group in code"]
+        group --> issue["GitHub issue:<br/>one digest"]
+    end
+    model[("Azure AI Foundry<br/>gpt-4.1-mini")]
+    agent -.-> model
+    classify -.-> model
 ```
 
-## 5. Experiments (20 min)
+**Triage agent** ([day08/agent.py](day08/agent.py), [triage.yml](.github/workflows/triage.yml)). When the `ci` workflow fails, `workflow_run` starts the agent with the exact run ID. The model decides which tools to call and in what order; the code only gives it three read-only tools and a step limit. Its answer is checked for the expected labels before it is posted.
 
-Edit `day01/hello_model.py` and run it again after each change:
+**Alert digest** ([day11/digest.py](day11/digest.py), [alert-digest.yml](.github/workflows/alert-digest.yml)). A pipeline, not an agent: the steps never change, so code runs them in order. The model does one thing, deciding each alert's class (Information, Action needed, Capacity warning) and a one-line action. Code reads the resource and the numbers, pairs each recovery with the problem it ends, groups the rows and writes the issue.
 
-- `temperature=0.2` → `1.0`: answers become more varied.
-- `max_tokens=400` → `40`: the answer gets cut off. That is the token limit in action.
-- Change `SYSTEM_PROMPT` to "Answer only in JSON with keys cause and fix". This is a preview of day 3.
-- Paste a real failed Actions log line as the question.
+> Use an agent where the path is unknown, a pipeline where it is fixed.
 
-## Done when
+## Guardrails
 
-The script prints an answer and a line like `tokens in: 52 | out: 118 | total: 170`.
+| Risk | What stops it |
+|---|---|
+| The agent changes something | All tools are read-only. It writes one thing: a comment or an issue. A person applies every fix. |
+| Secrets reach the model | Every tool result is masked first (GitHub tokens, JWTs, connection strings, `*_KEY=` values, private keys, emails). |
+| A confused agent loops and spends | Step limit of 8 model round trips; the answer is marked if the limit was hit. |
+| A made-up diagnosis | Every answer has an `Evidence:` line from the log (checked before posting). Confidence comes from the past-fix match score, set in code, not by the model. |
+| Untrusted code runs with secrets | `triage.yml` checks out `main` only, never the failed branch. |
+| Too many permissions | Each workflow gets only what it needs: triage `contents: write` (commit comments), digest `issues: write`. |
+| Prompt changes break quality | Prompts are files in the repo and are tested: 5 triage cases run in CI on every push; the alert classifier has an eval (`day10/eval_alerts.py`, 15/15). |
+| An alert disappears from the digest | A reply the code cannot validate goes to the top of the digest for a person to read, never dropped. |
 
-## If it fails
+## Cost
 
-- `401` or `Unauthorized`: the token is missing the Models read permission, or `.env` is not in the folder you ran from.
-- `429` or `RateLimitReached`: the free tier limit was hit. Wait a minute, or switch `MODEL_NAME` to another small model.
-- `model not found`: copy the exact model name from the model's page in the GitHub Models catalog into `MODEL_NAME`.
+| Item | Cost |
+|---|---|
+| Days 1 to 3 (Ollama, llama3.2 on the laptop) | ₹0 |
+| Whole workshop on Azure AI Foundry, Nov 28 to Dec 19 | **TODO: ₹X (USD Y) from Cost Management** |
+| One alert digest or one classifier eval (15 alerts, about 23k tokens) | about ₹1 (USD 0.01) |
+| GitHub Actions | free on a public repo |
 
-Paste any error into the workshop thread and we'll fix it together.
+A USD 6 budget alert warns about spend (it does not stop it), and each model deployment has a quota of 10K tokens per minute, so a runaway loop cannot run up a bill. Infrastructure is in Terraform ([infra/main.tf](infra/main.tf)); `az group delete -n rg-ai-lab` removes all of it.
+
+## Limits
+
+- **Sample data.** The 15 alerts are synthetic (common alert schema, made-up names). The digest does not yet read the Azure Monitor alerts API.
+- **Small memory.** Past-fix search covers 13 notes. An unknown failure gets low confidence, and the suggested fix may be wrong; that is what the confidence line is for.
+- **Logs are trimmed** to the 80 lines up to the last `##[error]` before the model sees them. A cause far above the error can be missed.
+- **Temperature 0 is not fully repeatable** on Azure: wording changes between runs, classes and causes have stayed the same in testing.
+- **Comments on commits only**, not yet on the pull request.
+
+## What was built, day by day
+
+| Day | Folder | What it adds |
+|---|---|---|
+| 1 | [day01](day01/) | First model call, tokens printed |
+| 2 | [day02](day02/) | Prompting, secret masking, fetching failed logs with `gh` |
+| 3 | [day03](day03/), [prompts](prompts/) | Structured JSON triage from a prompt file, with a validator |
+| 4 | [tests](tests/), [infra](infra/) | Prompt tests in CI; Azure AI Foundry with Terraform |
+| 5 | [day05](day05/) | GitHub REST tools and a hand-written tool-calling loop |
+| 6 | [day06](day06/) | The loop moved into Microsoft Agent Framework, with guardrails |
+| 7 | [day07](day07/), [notes/past-fixes](notes/past-fixes/) | Embeddings of past fixes, local index and search |
+| 8 | [day08](day08/) | Past-fix search as the agent's third tool; confidence set in code |
+| 9 | [triage.yml](.github/workflows/triage.yml) | The agent runs on its own when CI fails |
+| 10 | [day10](day10/) | Azure Monitor alert classifier and its eval |
+| 11 | [day11](day11/) | Alert digest posted as a GitHub issue |
+
+The `fail/*` branches each break the build in one deliberate way (missing package, failing test, wrong secret name, an error no note covers), to show the agent at work.
+
+## Run it
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate              # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+copy .env.example .env              # macOS/Linux: cp; then fill in the MODEL_* values
+python day07/build_index.py         # embed the past-fix notes (once)
+python day08/agent.py "Why did the last run fail?"
+python day11/digest.py              # needs only the MODEL_* values
+```
+
+In GitHub Actions the same values come from repo variables (`MODEL_ENDPOINT`, `MODEL_NAME`, `EMBED_MODEL_NAME`) and one secret (`MODEL_API_KEY`).
