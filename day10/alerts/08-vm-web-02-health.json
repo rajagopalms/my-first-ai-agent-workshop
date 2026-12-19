@@ -1,0 +1,44 @@
+{
+  "schemaId": "azureMonitorCommonAlertSchema",
+  "data": {
+    "essentials": {
+      "alertId": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AlertsManagement/alerts/00000008-1111-4aaa-8bbb-000000000008",
+      "alertRule": "vm-resource-health",
+      "severity": "Sev1",
+      "signalType": "Activity Log",
+      "monitorCondition": "Fired",
+      "monitoringService": "Resource Health",
+      "alertTargetIDs": [
+        "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-shop-prod/providers/microsoft.compute/virtualmachines/vm-shop-web-02"
+      ],
+      "configurationItems": [
+        "vm-shop-web-02"
+      ],
+      "originAlertId": "00000008-2222-4aaa-8bbb-000000000008",
+      "firedDateTime": "2026-12-18T14:11:30.000Z",
+      "description": "Resource health changes for production VMs",
+      "essentialsVersion": "1.0",
+      "alertContextVersion": "1.0"
+    },
+    "alertContext": {
+      "channels": "Admin, Operation",
+      "correlationId": "00000008-3333-4aaa-8bbb-000000000008",
+      "eventSource": "ResourceHealth",
+      "eventTimestamp": "2026-12-18T14:10:58.000Z",
+      "eventDataId": "00000008-4444-4aaa-8bbb-000000000008",
+      "level": "Critical",
+      "operationName": "Microsoft.Resourcehealth/healthevent/Activated/action",
+      "operationId": "00000008-5555-4aaa-8bbb-000000000008",
+      "properties": {
+        "title": "Your virtual machine is unavailable",
+        "details": "We're sorry, your virtual machine is unavailable because of connectivity loss to the remote disk. We are working to re-establish disk connectivity.",
+        "currentHealthStatus": "Unavailable",
+        "previousHealthStatus": "Available",
+        "type": "Downtime",
+        "cause": "PlatformInitiated"
+      },
+      "status": "Active",
+      "submissionTimestamp": "2026-12-18T14:11:20.000Z"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schemaId": "azureMonitorCommonAlertSchema",
+  "data": {
+    "essentials": {
+      "alertId": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AlertsManagement/alerts/00000009-1111-4aaa-8bbb-000000000009",
+      "alertRule": "service-health-central-india",
+      "severity": "Sev4",
+      "signalType": "Activity Log",
+      "monitorCondition": "Fired",
+      "monitoringService": "ServiceHealth",
+      "alertTargetIDs": [
+        "/subscriptions/00000000-0000-0000-0000-000000000000"
+      ],
+      "configurationItems": [
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "originAlertId": "00000009-2222-4aaa-8bbb-000000000009",
+      "firedDateTime": "2026-12-18T15:00:12.000Z",
+      "description": "Service health notices for services we use in Central India",
+      "essentialsVersion": "1.0",
+      "alertContextVersion": "1.0"
+    },
+    "alertContext": {
+      "authorization": null,
+      "channels": 1,
+      "claims": null,
+      "caller": null,
+      "correlationId": "00000009-3333-4aaa-8bbb-000000000009",
+      "eventSource": 2,
+      "eventTimestamp": "2026-12-18T14:59:40.000Z",
+      "httpRequest": null,
+      "eventDataId": "00000009-4444-4aaa-8bbb-000000000009",
+      "level": 3,
+      "operationName": "Microsoft.ServiceHealth/maintenance/action",
+      "operationId": "00000009-5555-4aaa-8bbb-000000000009",
+      "properties": {
+        "title": "Planned maintenance: Azure SQL Database - Central India",
+        "service": "SQL Database",
+        "region": "Central India",
+        "communication": "Azure SQL Database will apply planned updates in Central India between 20:30 UTC on 22 Dec 2026 and 04:30 UTC on 23 Dec 2026. Databases may see a short reconnect (usually under 30 seconds). Applications that retry on transient errors need no action.",
+        "incidentType": "Maintenance",
+        "trackingId": "MX0Q-7Z9",
+        "impactStartTime": "2026-12-22T20:30:00.000Z",
+        "impactMitigationTime": "2026-12-23T04:30:00.000Z",
+        "stage": "Planned",
+        "isHIR": "false",
+        "version": "0.1.1"
+      },
+      "status": "Active",
+      "subStatus": null,
+      "submissionTimestamp": "2026-12-18T15:00:05.000Z",
+      "ResourceType": null
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schemaId": "azureMonitorCommonAlertSchema",
+  "data": {
+    "essentials": {
+      "alertId": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AlertsManagement/alerts/00000006-1111-4aaa-8bbb-000000000006",
+      "alertRule": "checkout-http-5xx",
+      "severity": "Sev1",
+      "signalType": "Log",
+      "monitorCondition": "Fired",
+      "monitoringService": "Log Alerts V2",
+      "alertTargetIDs": [
+        "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-shop-prod/providers/microsoft.web/sites/app-shop-checkout"
+      ],
+      "configurationItems": [
+        "app-shop-checkout"
+      ],
+      "originAlertId": "00000006-2222-4aaa-8bbb-000000000006",
+      "firedDateTime": "2026-12-18T13:02:15.000Z",
+      "description": "Server errors (HTTP 5xx) on the checkout app",
+      "essentialsVersion": "1.0",
+      "alertContextVersion": "1.0"
+    },
+    "alertContext": {
+      "properties": {},
+      "conditionType": "LogQueryCriteria",
+      "condition": {
+        "windowSize": "PT15M",
+        "allOf": [
+          {
+            "searchQuery": "AppServiceHTTPLogs | where ScStatus >= 500 | summarize AggregatedValue = count() by bin(TimeGenerated, 15m)",
+            "metricMeasureColumn": null,
+            "targetResourceTypes": "['Microsoft.Web/sites']",
+            "operator": "GreaterThan",
+            "threshold": "50",
+            "timeAggregation": "Count",
+            "dimensions": [],
+            "metricValue": 212,
+            "failingPeriods": {
+              "numberOfEvaluationPeriods": 1,
+              "minFailingPeriodsToAlert": 1
+            },
+            "linkToSearchResultsUI": "https://portal.azure.com#@example.com/blade/Microsoft_Azure_Monitoring_Logs/LogsBlade",
+            "linkToFilteredSearchResultsUI": "https://portal.azure.com#@example.com/blade/Microsoft_Azure_Monitoring_Logs/LogsBlade",
+            "linkToSearchResultsAPI": "https://api.loganalytics.io/v1/workspaces/00000000-0000-0000-0000-000000000000/query",
+            "linkToFilteredSearchResultsAPI": "https://api.loganalytics.io/v1/workspaces/00000000-0000-0000-0000-000000000000/query"
+          }
+        ],
+        "windowStartTime": "2026-12-18T12:47:00.000Z",
+        "windowEndTime": "2026-12-18T13:02:00.000Z"
+      }
+    }
+  }
+}

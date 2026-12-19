@@ -1,0 +1,45 @@
+{
+  "schemaId": "azureMonitorCommonAlertSchema",
+  "data": {
+    "essentials": {
+      "alertId": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AlertsManagement/alerts/00000004-1111-4aaa-8bbb-000000000004",
+      "alertRule": "asp-memory-high",
+      "severity": "Sev3",
+      "signalType": "Metric",
+      "monitorCondition": "Fired",
+      "monitoringService": "Platform",
+      "alertTargetIDs": [
+        "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-shop-prod/providers/microsoft.web/serverfarms/asp-shop-prod"
+      ],
+      "configurationItems": [
+        "asp-shop-prod"
+      ],
+      "originAlertId": "00000004-2222-4aaa-8bbb-000000000004",
+      "firedDateTime": "2026-12-18T11:20:03.000Z",
+      "description": "App Service plan memory above 85%",
+      "essentialsVersion": "1.0",
+      "alertContextVersion": "1.0"
+    },
+    "alertContext": {
+      "properties": null,
+      "conditionType": "SingleResourceMultipleMetricCriteria",
+      "condition": {
+        "windowSize": "PT10M",
+        "allOf": [
+          {
+            "metricName": "MemoryPercentage",
+            "metricNamespace": "Microsoft.Web/serverfarms",
+            "operator": "GreaterThan",
+            "threshold": "85",
+            "timeAggregation": "Average",
+            "dimensions": [],
+            "metricValue": 88.4,
+            "webTestName": null
+          }
+        ],
+        "windowStartTime": "2026-12-18T11:09:00.000Z",
+        "windowEndTime": "2026-12-18T11:19:00.000Z"
+      }
+    }
+  }
+}

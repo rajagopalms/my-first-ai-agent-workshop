@@ -1,0 +1,46 @@
+{
+  "schemaId": "azureMonitorCommonAlertSchema",
+  "data": {
+    "essentials": {
+      "alertId": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AlertsManagement/alerts/00000002-1111-4aaa-8bbb-000000000002",
+      "alertRule": "vm-web-cpu-high",
+      "severity": "Sev2",
+      "signalType": "Metric",
+      "monitorCondition": "Resolved",
+      "monitoringService": "Platform",
+      "alertTargetIDs": [
+        "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-shop-prod/providers/microsoft.compute/virtualmachines/vm-shop-web-01"
+      ],
+      "configurationItems": [
+        "vm-shop-web-01"
+      ],
+      "originAlertId": "00000002-2222-4aaa-8bbb-000000000002",
+      "firedDateTime": "2026-12-18T09:14:22.000Z",
+      "resolvedDateTime": "2026-12-18T09:52:10.000Z",
+      "description": "Average CPU on web VMs above 90% for 15 minutes",
+      "essentialsVersion": "1.0",
+      "alertContextVersion": "1.0"
+    },
+    "alertContext": {
+      "properties": null,
+      "conditionType": "SingleResourceMultipleMetricCriteria",
+      "condition": {
+        "windowSize": "PT15M",
+        "allOf": [
+          {
+            "metricName": "Percentage CPU",
+            "metricNamespace": "Microsoft.Compute/virtualMachines",
+            "operator": "GreaterThan",
+            "threshold": "90",
+            "timeAggregation": "Average",
+            "dimensions": [],
+            "metricValue": 41.8,
+            "webTestName": null
+          }
+        ],
+        "windowStartTime": "2026-12-18T09:36:00.000Z",
+        "windowEndTime": "2026-12-18T09:51:00.000Z"
+      }
+    }
+  }
+}

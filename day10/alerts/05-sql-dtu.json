@@ -1,0 +1,45 @@
+{
+  "schemaId": "azureMonitorCommonAlertSchema",
+  "data": {
+    "essentials": {
+      "alertId": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AlertsManagement/alerts/00000005-1111-4aaa-8bbb-000000000005",
+      "alertRule": "sqldb-orders-dtu-high",
+      "severity": "Sev1",
+      "signalType": "Metric",
+      "monitorCondition": "Fired",
+      "monitoringService": "Platform",
+      "alertTargetIDs": [
+        "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-shop-data/providers/microsoft.sql/servers/sql-shop-prod/databases/sqldb-orders"
+      ],
+      "configurationItems": [
+        "sqldb-orders"
+      ],
+      "originAlertId": "00000005-2222-4aaa-8bbb-000000000005",
+      "firedDateTime": "2026-12-18T12:31:47.000Z",
+      "description": "Orders database DTU consumption above 80%",
+      "essentialsVersion": "1.0",
+      "alertContextVersion": "1.0"
+    },
+    "alertContext": {
+      "properties": null,
+      "conditionType": "SingleResourceMultipleMetricCriteria",
+      "condition": {
+        "windowSize": "PT15M",
+        "allOf": [
+          {
+            "metricName": "dtu_consumption_percent",
+            "metricNamespace": "Microsoft.Sql/servers/databases",
+            "operator": "GreaterThan",
+            "threshold": "80",
+            "timeAggregation": "Average",
+            "dimensions": [],
+            "metricValue": 99.8,
+            "webTestName": null
+          }
+        ],
+        "windowStartTime": "2026-12-18T12:15:00.000Z",
+        "windowEndTime": "2026-12-18T12:30:00.000Z"
+      }
+    }
+  }
+}

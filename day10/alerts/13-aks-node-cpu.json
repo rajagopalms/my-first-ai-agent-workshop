@@ -1,0 +1,54 @@
+{
+  "schemaId": "azureMonitorCommonAlertSchema",
+  "data": {
+    "essentials": {
+      "alertId": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AlertsManagement/alerts/0000000d-1111-4aaa-8bbb-00000000000d",
+      "alertRule": "aks-node-cpu-high",
+      "severity": "Sev3",
+      "signalType": "Metric",
+      "monitorCondition": "Fired",
+      "monitoringService": "Platform",
+      "alertTargetIDs": [
+        "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-shop-prod/providers/microsoft.containerservice/managedclusters/aks-shop-prod"
+      ],
+      "configurationItems": [
+        "aks-shop-prod"
+      ],
+      "originAlertId": "0000000d-2222-4aaa-8bbb-00000000000d",
+      "firedDateTime": "2026-12-18T19:45:18.000Z",
+      "description": "CPU on an AKS user-pool node above 80%",
+      "essentialsVersion": "1.0",
+      "alertContextVersion": "1.0"
+    },
+    "alertContext": {
+      "properties": null,
+      "conditionType": "SingleResourceMultipleMetricCriteria",
+      "condition": {
+        "windowSize": "PT15M",
+        "allOf": [
+          {
+            "metricName": "node_cpu_usage_percentage",
+            "metricNamespace": "Microsoft.ContainerService/managedClusters",
+            "operator": "GreaterThan",
+            "threshold": "80",
+            "timeAggregation": "Average",
+            "dimensions": [
+              {
+                "name": "node",
+                "value": "aks-userpool-31415926-vmss000002"
+              },
+              {
+                "name": "nodepool",
+                "value": "userpool"
+              }
+            ],
+            "metricValue": 86.1,
+            "webTestName": null
+          }
+        ],
+        "windowStartTime": "2026-12-18T19:29:00.000Z",
+        "windowEndTime": "2026-12-18T19:44:00.000Z"
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schemaId": "azureMonitorCommonAlertSchema",
+  "data": {
+    "essentials": {
+      "alertId": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AlertsManagement/alerts/0000000c-1111-4aaa-8bbb-00000000000c",
+      "alertRule": "st-backups-used-capacity",
+      "severity": "Sev3",
+      "signalType": "Metric",
+      "monitorCondition": "Fired",
+      "monitoringService": "Platform",
+      "alertTargetIDs": [
+        "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-shop-data/providers/microsoft.storage/storageaccounts/stshopbackups"
+      ],
+      "configurationItems": [
+        "stshopbackups"
+      ],
+      "originAlertId": "0000000c-2222-4aaa-8bbb-00000000000c",
+      "firedDateTime": "2026-12-18T18:00:31.000Z",
+      "description": "Backup storage account above 4.5 TiB (account quota 5 TiB)",
+      "essentialsVersion": "1.0",
+      "alertContextVersion": "1.0"
+    },
+    "alertContext": {
+      "properties": null,
+      "conditionType": "SingleResourceMultipleMetricCriteria",
+      "condition": {
+        "windowSize": "PT1H",
+        "allOf": [
+          {
+            "metricName": "UsedCapacity",
+            "metricNamespace": "Microsoft.Storage/storageAccounts",
+            "operator": "GreaterThan",
+            "threshold": "4947802324992",
+            "timeAggregation": "Average",
+            "dimensions": [],
+            "metricValue": 5085241278464,
+            "webTestName": null
+          }
+        ],
+        "windowStartTime": "2026-12-18T16:59:00.000Z",
+        "windowEndTime": "2026-12-18T17:59:00.000Z"
+      }
+    }
+  }
+}

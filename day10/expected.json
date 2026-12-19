@@ -1,0 +1,17 @@
+{
+  "01-vm-web-cpu.json": "Capacity warning",
+  "02-vm-web-cpu-again.json": "Information",
+  "03-vm-db-disk.json": "Capacity warning",
+  "04-app-plan-memory.json": "Capacity warning",
+  "05-sql-dtu.json": "Capacity warning",
+  "06-checkout-5xx.json": "Action needed",
+  "07-vm-test-deallocate.json": "Information",
+  "08-vm-web-02-health.json": "Action needed",
+  "09-sql-maintenance.json": "Information",
+  "10-kv-certificate.json": "Action needed",
+  "11-home-page-availability.json": "Action needed",
+  "12-backup-storage.json": "Capacity warning",
+  "13-aks-node-cpu.json": "Capacity warning",
+  "14-func-images-4xx.json": "Information",
+  "15-vm-web-02-health-again.json": "Information"
+}

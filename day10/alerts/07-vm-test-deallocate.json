@@ -1,0 +1,43 @@
+{
+  "schemaId": "azureMonitorCommonAlertSchema",
+  "data": {
+    "essentials": {
+      "alertId": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AlertsManagement/alerts/00000007-1111-4aaa-8bbb-000000000007",
+      "alertRule": "vm-admin-operations",
+      "severity": "Sev4",
+      "signalType": "Activity Log",
+      "monitorCondition": "Fired",
+      "monitoringService": "Activity Log - Administrative",
+      "alertTargetIDs": [
+        "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-shop-test/providers/microsoft.compute/virtualmachines/vm-shop-test-02"
+      ],
+      "configurationItems": [
+        "vm-shop-test-02"
+      ],
+      "originAlertId": "00000007-2222-4aaa-8bbb-000000000007",
+      "firedDateTime": "2026-12-18T13:40:09.000Z",
+      "description": "Administrative operations on virtual machines",
+      "essentialsVersion": "1.0",
+      "alertContextVersion": "1.0"
+    },
+    "alertContext": {
+      "authorization": {
+        "action": "Microsoft.Compute/virtualMachines/deallocate/action",
+        "scope": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-shop-test/providers/Microsoft.Compute/virtualMachines/vm-shop-test-02"
+      },
+      "channels": "Operation",
+      "claims": "{\"name\":\"Dev Engineer\",\"appid\":\"00000000-0000-0000-0000-000000000000\"}",
+      "caller": "dev.engineer@example.com",
+      "correlationId": "00000007-3333-4aaa-8bbb-000000000007",
+      "eventSource": "Administrative",
+      "eventTimestamp": "2026-12-18T13:39:51.000Z",
+      "eventDataId": "00000007-4444-4aaa-8bbb-000000000007",
+      "level": "Informational",
+      "operationName": "Microsoft.Compute/virtualMachines/deallocate/action",
+      "operationId": "00000007-5555-4aaa-8bbb-000000000007",
+      "status": "Succeeded",
+      "subStatus": "",
+      "submissionTimestamp": "2026-12-18T13:40:02.000Z"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schemaId": "azureMonitorCommonAlertSchema",
+  "data": {
+    "essentials": {
+      "alertId": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AlertsManagement/alerts/0000000b-1111-4aaa-8bbb-00000000000b",
+      "alertRule": "shop-home-page-availability",
+      "severity": "Sev1",
+      "signalType": "Metric",
+      "monitorCondition": "Fired",
+      "monitoringService": "Platform",
+      "alertTargetIDs": [
+        "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-shop-prod/providers/microsoft.insights/components/appi-shop-prod"
+      ],
+      "configurationItems": [
+        "appi-shop-prod"
+      ],
+      "originAlertId": "0000000b-2222-4aaa-8bbb-00000000000b",
+      "firedDateTime": "2026-12-18T17:22:05.000Z",
+      "description": "Home page availability test failing from several locations",
+      "essentialsVersion": "1.0",
+      "alertContextVersion": "1.0"
+    },
+    "alertContext": {
+      "properties": null,
+      "conditionType": "WebtestLocationAvailabilityCriteria",
+      "condition": {
+        "windowSize": "PT5M",
+        "allOf": [
+          {
+            "metricName": "Failed Location",
+            "metricNamespace": null,
+            "operator": "GreaterThan",
+            "threshold": "2",
+            "timeAggregation": "Sum",
+            "dimensions": [],
+            "metricValue": 3,
+            "webTestName": "shop-home-page-ping"
+          }
+        ],
+        "windowStartTime": "2026-12-18T17:16:00.000Z",
+        "windowEndTime": "2026-12-18T17:21:00.000Z"
+      }
+    }
+  }
+}

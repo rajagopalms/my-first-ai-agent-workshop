@@ -1,0 +1,62 @@
+{
+  "schemaId": "azureMonitorCommonAlertSchema",
+  "data": {
+    "essentials": {
+      "alertId": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.AlertsManagement/alerts/00000003-1111-4aaa-8bbb-000000000003",
+      "alertRule": "vm-disk-free-low",
+      "severity": "Sev2",
+      "signalType": "Log",
+      "monitorCondition": "Fired",
+      "monitoringService": "Log Alerts V2",
+      "alertTargetIDs": [
+        "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/rg-shop-data/providers/microsoft.compute/virtualmachines/vm-shop-db-01"
+      ],
+      "configurationItems": [
+        "vm-shop-db-01"
+      ],
+      "originAlertId": "00000003-2222-4aaa-8bbb-000000000003",
+      "firedDateTime": "2026-12-18T10:05:41.000Z",
+      "description": "Free space on a data disk of a database VM below 10%",
+      "essentialsVersion": "1.0",
+      "alertContextVersion": "1.0"
+    },
+    "alertContext": {
+      "properties": {},
+      "conditionType": "LogQueryCriteria",
+      "condition": {
+        "windowSize": "PT15M",
+        "allOf": [
+          {
+            "searchQuery": "InsightsMetrics | where Namespace == \"LogicalDisk\" and Name == \"FreeSpacePercentage\" | summarize AggregatedValue = min(Val) by Computer, Mount = tostring(parse_json(Tags)[\"vm.azm.ms/mountId\"])",
+            "metricMeasureColumn": null,
+            "targetResourceTypes": "['Microsoft.Compute/virtualMachines']",
+            "operator": "LessThan",
+            "threshold": "10",
+            "timeAggregation": "Count",
+            "dimensions": [
+              {
+                "name": "Computer",
+                "value": "vm-shop-db-01"
+              },
+              {
+                "name": "Mount",
+                "value": "/data"
+              }
+            ],
+            "metricValue": 6.2,
+            "failingPeriods": {
+              "numberOfEvaluationPeriods": 1,
+              "minFailingPeriodsToAlert": 1
+            },
+            "linkToSearchResultsUI": "https://portal.azure.com#@example.com/blade/Microsoft_Azure_Monitoring_Logs/LogsBlade",
+            "linkToFilteredSearchResultsUI": "https://portal.azure.com#@example.com/blade/Microsoft_Azure_Monitoring_Logs/LogsBlade",
+            "linkToSearchResultsAPI": "https://api.loganalytics.io/v1/workspaces/00000000-0000-0000-0000-000000000000/query",
+            "linkToFilteredSearchResultsAPI": "https://api.loganalytics.io/v1/workspaces/00000000-0000-0000-0000-000000000000/query"
+          }
+        ],
+        "windowStartTime": "2026-12-18T09:50:00.000Z",
+        "windowEndTime": "2026-12-18T10:05:00.000Z"
+      }
+    }
+  }
+}
