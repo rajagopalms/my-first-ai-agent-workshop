@@ -1,3 +1,4 @@
+import os
 import sys
 from pathlib import Path
 
@@ -5,7 +6,12 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "day03"))
-from triage import triage, validate
+from triage import triage, validate  # also loads .env, so a local key counts
+
+# These 5 tests call the model. The Azure resources were removed after the demo (Dec 2026),
+# so CI has no key: skip them there instead of failing every push. Locally they run as soon
+# as .env has a working MODEL_* setup (Ollama or your own Azure deployment).
+pytestmark = pytest.mark.skipif(not os.getenv("MODEL_API_KEY"), reason="no MODEL_API_KEY: model tests skipped")
 
 MASKED = ROOT / "logs" / "masked"
 

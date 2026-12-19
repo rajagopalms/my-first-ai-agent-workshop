@@ -84,6 +84,8 @@ The `fail/*` branches each break the build in one deliberate way (missing packag
 
 ## Run it
 
+> **Status:** the Azure resources behind this repo were removed after the demo (Dec 2026), and the `triage` and `alert-digest` workflows are disabled. To run it, create your own Azure AI Foundry deployment ([infra/main.tf](infra/main.tf)) or point `.env` at Ollama, set the values below, and re-enable the workflows. CI still runs ruff and the offline tests; the 5 model tests skip without a key.
+
 ```bash
 python -m venv .venv
 .venv\Scripts\activate              # macOS/Linux: source .venv/bin/activate
